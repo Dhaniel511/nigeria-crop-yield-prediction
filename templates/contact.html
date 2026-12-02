@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Contact · YieldCast Nigeria{% endblock %}
+{% block description %}Send feedback, report a data issue, or ask about YieldCast Nigeria.{% endblock %}
+
+{% block content %}
+<section class="hero hero-sm">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Let's talk <em>harvests</em>.</h1>
+    <p class="lead">Questions, feedback, a wrong number in the data, or a crop you want forecast. Every message is read.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="section">
+    <div class="grid-contact">
+      <form id="contact-form" class="card" novalidate>
+        <h2>Send a message</h2>
+        <div class="row-2">
+          <label class="field"><span>Your name</span><input type="text" name="name" id="c-name" maxlength="100" required autocomplete="name"></label>
+          <label class="field"><span>Email</span><input type="email" name="email" id="c-email" maxlength="150" required autocomplete="email"></label>
+        </div>
+        <div class="row-2">
+          <label class="field"><span>I am a…</span>
+            <select name="role" id="c-role">
+              <option>Farmer / cooperative</option>
+              <option>Extension officer</option>
+              <option>Researcher / student</option>
+              <option>Government / NGO</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field"><span>Topic</span>
+            <select name="topic" id="c-topic">
+              <option>General question</option>
+              <option>Report a data issue</option>
+              <option>Request a crop or state</option>
+              <option>Feedback on a forecast</option>
+              <option>Collaboration</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>State (optional)</span>
+          <select name="state" id="c-state"><option value="">Not specific to a state</option>
+            {% for s in states %}<option>{{ s }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="field"><span>Message</span><textarea name="message" id="c-message" rows="6" maxlength="3000" required placeholder="Tell us what's on your mind…"></textarea></label>
+        <button type="submit" class="btn btn-green btn-block" id="c-submit">
+          <span class="btn-label">Send message</span><span class="spinner" aria-hidden="true"></span>
+        </button>
+        <p id="c-error" class="error" role="alert" hidden></p>
+        <div id="c-success" class="success" role="status" hidden>
+          <b>Thank you, your message has been received.</b>
+          <span>It has been saved, and the project team will review it.</span>
+        </div>
+      </form>
+
+      <aside class="contact-side">
+        <div class="card info-card">
+          <span class="info-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          </span>
+          <div><h3>Report a data issue</h3><p class="muted small">If a forecast or a historical yield looks wrong, include the state, crop, season and year.</p></div>
+        </div>
+        <div class="card info-card">
+          <span class="info-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.6 8-12a8 8 0 1 0-16 0c0 4.4 4 8 8 12z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div><h3>Request a crop or state</h3><p class="muted small">The Nigerian data now covers Rice and Maize. Tell us which crops matter in your state.</p></div>
+        </div>
+        <div class="card info-card">
+          <span class="info-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </span>
+          <div><h3>Before you write</h3><p class="muted small">The <a href="{{ url_for('about') }}">About page</a> explains how forecasts are made and what the model's limits are.</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const f = document.getElementById('contact-form');
+  const err = document.getElementById('c-error');
+  const ok = document.getElementById('c-success');
+  const btn = document.getElementById('c-submit');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true; ok.hidden = true;
+    const data = Object.fromEntries(new FormData(f).entries());
+    if (!data.name.trim() || !data.message.trim()) { err.textContent = 'Please enter your name and a message.'; err.hidden = false; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; return; }
+    btn.disabled = true; btn.classList.add('loading'); btn.querySelector('.btn-label').textContent = 'Sending…';
+    try {
+      const res = await fetch('{{ url_for("api_contact") }}', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || 'Could not send the message.');
+      f.reset(); ok.hidden = false;
+    } catch (ex) { err.textContent = ex.message; err.hidden = false; }
+    finally { btn.disabled = false; btn.classList.remove('loading'); btn.querySelector('.btn-label').textContent = 'Send message'; }
+  });
+})();
+</script>
+{% endblock %}

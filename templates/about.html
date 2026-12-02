@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}About · YieldCast Nigeria{% endblock %}
+{% block description %}How YieldCast Nigeria forecasts crop yields: the data, the models, how they were validated, and their limits.{% endblock %}
+
+{% block content %}
+<section class="hero hero-sm">
+  <div class="wrap">
+    <p class="eyebrow">About the project</p>
+    <h1>Forecasts farmers can <em>question</em>, not just read.</h1>
+    <p class="lead">YieldCast Nigeria is a machine-learning web app that forecasts crop yield for a state, crop and season.
+      Every forecast shows how uncertain it is, how it compares with simply repeating last year, and how far the models agree.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="section">
+    <div class="about-stats">
+      <div class="card stat-card"><span class="kpi-k">States and territories</span><span class="kpi-v">{{ counts.nigerian_states }}</span><span class="muted small">Nigerian states + FCT, in 6 zones</span></div>
+      <div class="card stat-card"><span class="kpi-k">Crops in the training data</span><span class="kpi-v">{{ counts.crops }}</span><span class="muted small">across {{ counts.seasons }} seasons</span></div>
+      <div class="card stat-card"><span class="kpi-k">Years of history</span><span class="kpi-v">{{ info.years[0] }}–{{ info.years[1] }}</span><span class="muted small">State × Crop × Season series</span></div>
+      <div class="card stat-card"><span class="kpi-k">Test R² (log scale)</span><span class="kpi-v">{{ '%.3f'|format(info.test_metrics.R2_log) }}</span><span class="muted small">{{ info.best_model }}, last 3 years held out</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="split">
+      <div>
+        <h2>Why it exists</h2>
+        <p>Planting, storage, pricing and food-security plans all depend on how much a season will produce. Most
+          forecasts reach farmers and extension officers as a single number with no sense of how far to trust it.</p>
+        <p>YieldCast pairs each forecast with a 90% prediction interval, the persistence baseline, and a reliability
+          rating from inter-model agreement. Users can see when a forecast is solid and when it is little better than a guess.</p>
+      </div>
+      <div class="card">
+        <h3 class="h-sm" style="margin-top:0">Who it is for</h3>
+        <ul class="ticks">
+          <li><b>Farmers and cooperatives:</b> estimate the expected harvest from a planted area.</li>
+          <li><b>Extension officers:</b> compare states and zones for a crop.</li>
+          <li><b>Policymakers and researchers:</b> see model accuracy against honest baselines.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>How a forecast is made</h2>
+      <p class="muted">The methodology follows Chapter 3 of the project document.</p>
+    </div>
+    <ol class="steps">
+      <li class="card">
+        <span class="step-n">1</span>
+        <h3>Prepare the data</h3>
+        <p class="muted small">Records are grouped into State × Crop × Season × Year series. Yield is production ÷ area
+          (t/ha) and is modelled on a log scale, so very large and very small yields are treated fairly.</p>
+      </li>
+      <li class="card">
+        <span class="step-n">2</span>
+        <h3>Build features</h3>
+        <p class="muted small">Yields from the last three years, a 3-year rolling mean, the change in planted area, the
+          gap since the last record, and encoded state, crop and season.</p>
+      </li>
+      <li class="card">
+        <span class="step-n">3</span>
+        <h3>Train four models</h3>
+        <p class="muted small">Random Forest, XGBoost and an LSTM are trained, then combined by a Ridge regression
+          (stacked ensemble) that learns how much to trust each one.</p>
+      </li>
+      <li class="card">
+        <span class="step-n">4</span>
+        <h3>Validate honestly</h3>
+        <p class="muted small">The last three years are held out, so the models never see the future. Results are
+          compared with persistence (last year's yield) and a 3-year moving average.</p>
+      </li>
+      <li class="card">
+        <span class="step-n">5</span>
+        <h3>Quantify uncertainty</h3>
+        <p class="muted small">A 90% prediction interval comes from the errors on held-out data. The spread between
+          models sets the reliability rating: High, Medium or Low.</p>
+      </li>
+      <li class="card">
+        <span class="step-n">6</span>
+        <h3>Serve and log</h3>
+        <p class="muted small">A Flask web app serves the forecasts on desktop and mobile, and saves every forecast to a
+          log so it can later be checked against the actual harvest.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="split">
+      <div>
+        <h2>Limitations</h2>
+        <p>Being clear about what the model can't do matters as much as its accuracy.</p>
+      </div>
+      <div class="card">
+        <ul class="ticks warn">
+          <li>Nigerian records in the dataset cover only <b>Rice and Maize</b>, roughly <b>1995–2006</b>. Forecasts for other crops in Nigerian states fall back to patterns from other regions.</li>
+          <li>On the test years, the <b>persistence baseline is slightly more accurate</b> than the ensemble (RMSE on log scale: 0.332 vs 0.347).</li>
+          <li>Weather, soil, prices and inputs such as fertiliser are not in the data, so forecasts can't react to a drought or flood.</li>
+          <li>The further the forecast year is from the last record, the less reliable the forecast. The app flags this.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Technology</h2></div>
+    <div class="chips">
+      {% for name, ver in info.versions.items() %}<span class="chip">{{ name }} <b>{{ ver }}</b></span>{% endfor %}
+      <span class="chip">Flask</span><span class="chip">SQLite</span><span class="chip">Chart.js</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta card">
+      <div>
+        <h2>Try a forecast or get in touch</h2>
+        <p class="muted">Found a data problem, or want a crop or state added? Send a message.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-green" href="{{ url_for('index') }}#forecast">Start a forecast</a>
+        <a class="btn btn-outline" href="{{ url_for('contact') }}">Contact us</a>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

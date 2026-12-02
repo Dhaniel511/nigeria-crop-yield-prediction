@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Crop yield forecasting · 36 states + FCT</p>
+        <h1>Know the harvest <em>before</em> the season ends.</h1>
+        <p class="lead">Choose a state, a crop and a season. YieldCast forecasts the expected yield in tonnes per hectare,
+          gives a 90% prediction interval, and shows how much the four models agree, so farmers, extension officers
+          and policymakers can tell how far to trust each forecast.</p>
+        <a class="btn btn-gold" href="#forecast">Start a forecast →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-k">Model</span><span class="stat-v">{{ info.best_model }}</span><span class="stat-s">Random Forest · XGBoost · LSTM → Ridge</span></div>
+        <div class="stat"><span class="stat-k">R² (log scale, test)</span><span class="stat-v">{{ '%.3f'|format(info.test_metrics.R2_log) }}</span><span class="stat-s">temporal hold-out, last 3 years</span></div>
+        <div class="stat"><span class="stat-k">Training history</span><span class="stat-v">{{ info.years[0] }}–{{ info.years[1] }}</span><span class="stat-s">State × Crop × Season series</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- ============ FORECAST ============ -->
+    <section id="forecast" class="section">
+      <div class="grid-forecast">
+        <form id="forecast-form" class="card form-card" novalidate>
+          <h2>New forecast</h2>
+          <p class="muted small">Fields update each other: picking a zone narrows the states, and picking a state narrows the crops.</p>
+
+          <label class="field">
+            <span>Geopolitical zone</span>
+            <select id="zone"><option value="">All zones</option></select>
+          </label>
+
+          <label class="field">
+            <span>State</span>
+            <select id="state" required></select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="all-states"> <span>Include non-Nigerian states from the training data</span>
+          </label>
+
+          <label class="field">
+            <span>Crop</span>
+            <select id="crop" required></select>
+          </label>
+
+          <label class="field">
+            <span>Season</span>
+            <select id="season" required></select>
+          </label>
+
+          <div class="row-2">
+            <label class="field">
+              <span>Forecast year</span>
+              <input type="number" id="year" min="1990" max="2100" step="1" required>
+            </label>
+            <label class="field">
+              <span>Planted area (ha)</span>
+              <input type="number" id="area" min="0.01" step="any" value="1000" required>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-green btn-block" id="submit-btn">
+            <span class="btn-label">Generate forecast</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <p id="form-error" class="error" role="alert" hidden></p>
+        </form>
+
+        <div id="result" class="card result-card">
+          <div id="result-empty" class="empty">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 70 Q 35 20 60 45 T 110 15" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><circle cx="110" cy="15" r="6" fill="#E8A317"/></svg>
+            <h3>Your forecast will appear here</h3>
+            <p class="muted">Fill in the form and press <b>Generate forecast</b>.</p>
+          </div>
+
+          <div id="result-body" hidden>
+            <div class="result-head">
+              <div>
+                <p class="eyebrow" id="r-context"></p>
+                <h2 id="r-title"></h2>
+              </div>
+              <span class="badge" id="r-reliability"></span>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi kpi-main">
+                <span class="kpi-k">Predicted yield</span>
+                <span class="kpi-v"><span id="r-yield"></span> <small>t/ha</small></span>
+                <span class="kpi-s">90% interval: <b id="r-interval"></b> t/ha</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-k">Expected production</span>
+                <span class="kpi-v"><span id="r-prod"></span> <small>t</small></span>
+                <span class="kpi-s" id="r-prod-int"></span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-k">Last year's yield (baseline)</span>
+                <span class="kpi-v"><span id="r-persist"></span> <small>t/ha</small></span>
+                <span class="kpi-s" id="r-persist-s"></span>
+              </div>
+            </div>
+
+            <div class="interval">
+              <div class="interval-track"><div class="interval-band" id="r-band"></div><div class="interval-dot" id="r-dot"></div></div>
+              <div class="interval-labels"><span id="r-lo"></span><span>90% prediction interval</span><span id="r-hi"></span></div>
+            </div>
+
+            <h3 class="h-sm">Yield history and forecast</h3>
+            <div class="chart-box"><canvas id="history-chart" aria-label="Yield history chart" role="img"></canvas></div>
+
+            <h3 class="h-sm">How the individual models compare</h3>
+            <div class="models" id="r-models"></div>
+            <p class="muted small" id="r-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZONES ============ -->
+    <section id="zones" class="section">
+      <div class="section-head">
+        <h2>Nigeria's six geopolitical zones</h2>
+        <p class="muted">Median historical yields of Rice and Maize, the two crops with Nigerian records. Click a zone to start a forecast for it.</p>
+      </div>
+      <div class="zones" id="zone-cards"></div>
+    </section>
+
+    <!-- ============ MODEL ============ -->
+    <section id="model" class="section">
+      <div class="section-head">
+        <h2>Model evaluation</h2>
+        <p class="muted">Test-set results for the last 3 years. Models are trained only on earlier years (temporal hold-out), so no future data leaks into training.</p>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="table" id="comparison-table">
+            <thead><tr><th>Model</th><th>RMSE (t/ha)</th><th>MAE (t/ha)</th><th>RMSE (log)</th><th>R² (log)</th><th>vs persistence</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="accuracy">
+          <div class="acc-main">
+            <span class="kpi-k">Best model · {{ info.best_model }}</span>
+            <span class="acc-v">{{ '%.1f'|format(info.test_metrics.R2_log * 100) }}<small>%</small></span>
+            <span class="small">accuracy (R², log scale) on the held-out test years</span>
+          </div>
+          <div class="acc-item"><span class="kpi-k">R² score</span><b>{{ '%.4f'|format(info.test_metrics.R2_log) }}</b><span class="muted small">share of yield variation explained</span></div>
+          <div class="acc-item"><span class="kpi-k">RMSE (log)</span><b>{{ '%.4f'|format(info.test_metrics.RMSE_log) }}</b><span class="muted small">typical error on the log scale</span></div>
+          <div class="acc-item"><span class="kpi-k">MAE</span><b>{{ '%.2f'|format(info.test_metrics.MAE) }} t/ha</b><span class="muted small">average absolute error</span></div>
+        </div>
+        <div class="weights" id="weights"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOG ============ -->
+    <section id="log" class="section">
+      <div class="section-head">
+        <h2>Recent forecasts</h2>
+        <p class="muted">Every forecast is saved to the forecast log (D5).</p>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="table" id="log-table">
+            <thead><tr><th>Time</th><th>State</th><th>Crop</th><th>Season</th><th>Year</th><th>Area (ha)</th><th>Yield (t/ha)</th><th>90% interval</th><th>Reliability</th></tr></thead>
+            <tbody><tr><td colspan="9" class="muted">No forecasts yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

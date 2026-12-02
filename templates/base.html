@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}YieldCast Nigeria · Crop Yield Forecasts{% endblock %}</title>
+  <meta name="description" content="{% block description %}Machine-learning crop yield forecasts for Nigerian states, with prediction intervals.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23008751'/><path d='M9 23V15M16 23V10M23 23V17' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 23V15M16 23V10M23 23V17" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="10" r="3" fill="#E8A317"/></svg>
+        </span>
+        <span class="brand-text">YieldCast <b>Nigeria</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="const n=document.querySelector('.nav');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}#forecast" {% if active == 'home' %}class="active"{% endif %}>Forecast</a>
+        <a href="{{ url_for('index') }}#zones">Zones</a>
+        <a href="{{ url_for('index') }}#model">Model</a>
+        <a href="{{ url_for('index') }}#log">History</a>
+        <a href="{{ url_for('about') }}" {% if active == 'about' %}class="active"{% endif %}>About</a>
+        <a href="{{ url_for('contact') }}" class="nav-cta{% if active == 'contact' %} active{% endif %}">Contact</a>
+      </nav>
+    </div>
+    <div class="flag-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <span class="brand-text">YieldCast <b>Nigeria</b></span>
+        <p class="muted small">Machine-learning crop yield forecasts for Nigerian states, built with Random Forest, XGBoost, LSTM, a stacked ensemble and Flask.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('index') }}#forecast">Forecast</a>
+        <a href="{{ url_for('index') }}#model">Model evaluation</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

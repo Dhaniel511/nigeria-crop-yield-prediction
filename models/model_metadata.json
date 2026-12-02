@@ -1,0 +1,929 @@
+{
+  "best_model": "Stacked Ensemble",
+  "test_metrics": {
+    "RMSE": 553.5559886714032,
+    "MAE": 39.681413115247096,
+    "MAPE_%": 1863.619980062654,
+    "R2": 0.4954689118610346,
+    "RMSE_log": 0.3473912015531609,
+    "R2_log": 0.8901660981138538,
+    "RMSE_improvement_vs_persistence_%": -42.09358674272481,
+    "RMSE_log_improvement_vs_persistence_%": -4.664026986941416
+  },
+  "prediction_interval_log": [
+    -0.26488909581162834,
+    0.2856566473030651
+  ],
+  "states": [
+    "Abia",
+    "Abuja",
+    "Adamawa",
+    "Akwa Ibom",
+    "Anambra",
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bauchi",
+    "Bayelsa",
+    "Benue",
+    "Bihar",
+    "Borno",
+    "Chandigarh",
+    "Chhattisgarh",
+    "Cross River",
+    "Dadra and Nagar Haveli",
+    "Delta",
+    "Ebonyi",
+    "Edo",
+    "Ekiti",
+    "Enugu",
+    "Goa",
+    "Gombe",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Imo",
+    "Jammu and Kashmir",
+    "Jharkhand",
+    "Jigawa",
+    "Kaduna",
+    "Kano",
+    "Karnataka",
+    "Katsina",
+    "Kebbi",
+    "Kerala",
+    "Kogi",
+    "Kwara",
+    "Lagos",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Nassarawa",
+    "Niger",
+    "Odisha",
+    "Ogun",
+    "Ondo",
+    "Osun",
+    "Oyo",
+    "Plateau",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Rivers",
+    "Sikkim",
+    "Sokoto",
+    "Tamil Nadu",
+    "Taraba",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal",
+    "Yobe",
+    "Zamfara"
+  ],
+  "nigerian_states": [
+    "Abia",
+    "Abuja",
+    "Adamawa",
+    "Akwa Ibom",
+    "Anambra",
+    "Bauchi",
+    "Bayelsa",
+    "Benue",
+    "Borno",
+    "Cross River",
+    "Delta",
+    "Ebonyi",
+    "Edo",
+    "Ekiti",
+    "Enugu",
+    "Gombe",
+    "Imo",
+    "Jigawa",
+    "Kaduna",
+    "Kano",
+    "Katsina",
+    "Kebbi",
+    "Kogi",
+    "Kwara",
+    "Lagos",
+    "Nassarawa",
+    "Niger",
+    "Ogun",
+    "Ondo",
+    "Osun",
+    "Oyo",
+    "Plateau",
+    "Rivers",
+    "Sokoto",
+    "Taraba",
+    "Yobe",
+    "Zamfara"
+  ],
+  "zones": {
+    "North Central": [
+      "Benue",
+      "Kogi",
+      "Kwara",
+      "Nassarawa",
+      "Niger",
+      "Plateau",
+      "Abuja"
+    ],
+    "North East": [
+      "Adamawa",
+      "Bauchi",
+      "Borno",
+      "Gombe",
+      "Taraba",
+      "Yobe"
+    ],
+    "North West": [
+      "Jigawa",
+      "Kaduna",
+      "Kano",
+      "Katsina",
+      "Kebbi",
+      "Sokoto",
+      "Zamfara"
+    ],
+    "South East": [
+      "Abia",
+      "Anambra",
+      "Ebonyi",
+      "Enugu",
+      "Imo"
+    ],
+    "South South": [
+      "Akwa Ibom",
+      "Bayelsa",
+      "Cross River",
+      "Delta",
+      "Edo",
+      "Rivers"
+    ],
+    "South West": [
+      "Ekiti",
+      "Lagos",
+      "Ogun",
+      "Ondo",
+      "Osun",
+      "Oyo"
+    ]
+  },
+  "crops": [
+    "Apple",
+    "Arcanut (Processed)",
+    "Arecanut",
+    "Arhar/Tur",
+    "Ash Gourd",
+    "Atcanut (Raw)",
+    "Bajra",
+    "Banana",
+    "Barley",
+    "Bean",
+    "Beans & Mutter(Vegetable)",
+    "Beet Root",
+    "Ber",
+    "Bhindi",
+    "Bitter Gourd",
+    "Black pepper",
+    "Blackgram",
+    "Bottle Gourd",
+    "Brinjal",
+    "Cabbage",
+    "Cardamom",
+    "Carrot",
+    "Cashewnut",
+    "Cashewnut Processed",
+    "Cashewnut Raw",
+    "Castor seed",
+    "Cauliflower",
+    "Citrus Fruit",
+    "Coconut",
+    "Coffee",
+    "Colocosia",
+    "Cond-spcs other",
+    "Coriander",
+    "Cotton(lint)",
+    "Cowpea(Lobia)",
+    "Cucumber",
+    "Drum Stick",
+    "Dry chillies",
+    "Dry ginger",
+    "Garlic",
+    "Ginger",
+    "Gram",
+    "Grapes",
+    "Groundnut",
+    "Guar seed",
+    "Horse-gram",
+    "Jack Fruit",
+    "Jobster",
+    "Jowar",
+    "Jute",
+    "Jute & mesta",
+    "Kapas",
+    "Khesari",
+    "Korra",
+    "Lab-Lab",
+    "Lemon",
+    "Lentil",
+    "Linseed",
+    "Litchi",
+    "Maize",
+    "Mango",
+    "Masoor",
+    "Mesta",
+    "Moong(Green Gram)",
+    "Moth",
+    "Niger seed",
+    "Oilseeds total",
+    "Onion",
+    "Orange",
+    "Other Cereals & Millets",
+    "Other Citrus Fruit",
+    "Other Dry Fruit",
+    "Other Fresh Fruits",
+    "Other Kharif pulses",
+    "Other Rabi pulses",
+    "Other Vegetables",
+    "Paddy",
+    "Papaya",
+    "Peach",
+    "Pear",
+    "Peas & beans (Pulses)",
+    "Peas (vegetable)",
+    "Perilla",
+    "Pineapple",
+    "Plums",
+    "Pome Fruit",
+    "Pome Granet",
+    "Potato",
+    "Pulses total",
+    "Pump Kin",
+    "Ragi",
+    "Rajmash Kholar",
+    "Rapeseed &Mustard",
+    "Redish",
+    "Ribed Guard",
+    "Rice",
+    "Ricebean (nagadal)",
+    "Rubber",
+    "Safflower",
+    "Samai",
+    "Sannhamp",
+    "Sapota",
+    "Sesamum",
+    "Small millets",
+    "Snak Guard",
+    "Soyabean",
+    "Sugarcane",
+    "Sunflower",
+    "Sweet potato",
+    "Tapioca",
+    "Tea",
+    "Tobacco",
+    "Tomato",
+    "Total foodgrain",
+    "Turmeric",
+    "Turnip",
+    "Urad",
+    "Varagu",
+    "Water Melon",
+    "Wheat",
+    "Yam",
+    "other fibres",
+    "other misc. pulses",
+    "other oilseeds"
+  ],
+  "seasons": [
+    "Autumn",
+    "Kharif",
+    "Rabi",
+    "Summer",
+    "Whole Year",
+    "Winter"
+  ],
+  "crop_seasons": {
+    "Apple": [
+      "Whole Year"
+    ],
+    "Arcanut (Processed)": [
+      "Whole Year"
+    ],
+    "Arecanut": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Arhar/Tur": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Ash Gourd": [
+      "Whole Year"
+    ],
+    "Atcanut (Raw)": [
+      "Whole Year"
+    ],
+    "Bajra": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Banana": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Barley": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Bean": [
+      "Kharif"
+    ],
+    "Beans & Mutter(Vegetable)": [
+      "Whole Year"
+    ],
+    "Beet Root": [
+      "Whole Year"
+    ],
+    "Ber": [
+      "Whole Year"
+    ],
+    "Bhindi": [
+      "Whole Year"
+    ],
+    "Bitter Gourd": [
+      "Whole Year"
+    ],
+    "Black pepper": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Blackgram": [
+      "Kharif",
+      "Rabi"
+    ],
+    "Bottle Gourd": [
+      "Whole Year"
+    ],
+    "Brinjal": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Cabbage": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Cardamom": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Carrot": [
+      "Whole Year"
+    ],
+    "Cashewnut": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Cashewnut Processed": [
+      "Whole Year"
+    ],
+    "Cashewnut Raw": [
+      "Whole Year"
+    ],
+    "Castor seed": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Cauliflower": [
+      "Whole Year"
+    ],
+    "Citrus Fruit": [
+      "Whole Year"
+    ],
+    "Coconut": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Coffee": [
+      "Whole Year"
+    ],
+    "Colocosia": [
+      "Kharif"
+    ],
+    "Cond-spcs other": [
+      "Kharif",
+      "Rabi"
+    ],
+    "Coriander": [
+      "Kharif",
+      "Rabi",
+      "Whole Year",
+      "Winter"
+    ],
+    "Cotton(lint)": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Cowpea(Lobia)": [
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "Cucumber": [
+      "Whole Year"
+    ],
+    "Drum Stick": [
+      "Whole Year"
+    ],
+    "Dry chillies": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Dry ginger": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Garlic": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Ginger": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Gram": [
+      "Kharif",
+      "Rabi",
+      "Whole Year",
+      "Winter"
+    ],
+    "Grapes": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Groundnut": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Guar seed": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Horse-gram": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Jack Fruit": [
+      "Whole Year"
+    ],
+    "Jobster": [
+      "Kharif"
+    ],
+    "Jowar": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Jute": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "Jute & mesta": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Kapas": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Khesari": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Korra": [
+      "Kharif",
+      "Rabi"
+    ],
+    "Lab-Lab": [
+      "Whole Year"
+    ],
+    "Lemon": [
+      "Kharif"
+    ],
+    "Lentil": [
+      "Rabi"
+    ],
+    "Linseed": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Litchi": [
+      "Whole Year"
+    ],
+    "Maize": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Mango": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Masoor": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Mesta": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Moong(Green Gram)": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Moth": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Niger seed": [
+      "Kharif",
+      "Rabi",
+      "Whole Year",
+      "Winter"
+    ],
+    "Oilseeds total": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Onion": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Orange": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Other Cereals & Millets": [
+      "Kharif",
+      "Rabi"
+    ],
+    "Other Citrus Fruit": [
+      "Whole Year"
+    ],
+    "Other Dry Fruit": [
+      "Whole Year"
+    ],
+    "Other Fresh Fruits": [
+      "Whole Year"
+    ],
+    "Other Kharif pulses": [
+      "Kharif",
+      "Rabi"
+    ],
+    "Other Rabi pulses": [
+      "Rabi",
+      "Summer"
+    ],
+    "Other Vegetables": [
+      "Whole Year"
+    ],
+    "Paddy": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Winter"
+    ],
+    "Papaya": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Peach": [
+      "Whole Year"
+    ],
+    "Pear": [
+      "Whole Year"
+    ],
+    "Peas & beans (Pulses)": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Peas (vegetable)": [
+      "Whole Year"
+    ],
+    "Perilla": [
+      "Kharif"
+    ],
+    "Pineapple": [
+      "Rabi",
+      "Whole Year"
+    ],
+    "Plums": [
+      "Whole Year"
+    ],
+    "Pome Fruit": [
+      "Whole Year"
+    ],
+    "Pome Granet": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Potato": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Pulses total": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Pump Kin": [
+      "Whole Year"
+    ],
+    "Ragi": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Rajmash Kholar": [
+      "Kharif",
+      "Rabi"
+    ],
+    "Rapeseed &Mustard": [
+      "Kharif",
+      "Rabi",
+      "Whole Year",
+      "Winter"
+    ],
+    "Redish": [
+      "Whole Year"
+    ],
+    "Ribed Guard": [
+      "Whole Year"
+    ],
+    "Rice": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Ricebean (nagadal)": [
+      "Kharif"
+    ],
+    "Rubber": [
+      "Whole Year"
+    ],
+    "Safflower": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Samai": [
+      "Kharif",
+      "Rabi"
+    ],
+    "Sannhamp": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Whole Year",
+      "Winter"
+    ],
+    "Sapota": [
+      "Kharif"
+    ],
+    "Sesamum": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Small millets": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Snak Guard": [
+      "Whole Year"
+    ],
+    "Soyabean": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Whole Year",
+      "Winter"
+    ],
+    "Sugarcane": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Sunflower": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Sweet potato": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Whole Year",
+      "Winter"
+    ],
+    "Tapioca": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Tea": [
+      "Kharif",
+      "Whole Year"
+    ],
+    "Tobacco": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Tomato": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ],
+    "Total foodgrain": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year"
+    ],
+    "Turmeric": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Turnip": [
+      "Whole Year"
+    ],
+    "Urad": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Varagu": [
+      "Kharif",
+      "Rabi"
+    ],
+    "Water Melon": [
+      "Whole Year"
+    ],
+    "Wheat": [
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ],
+    "Yam": [
+      "Whole Year"
+    ],
+    "other fibres": [
+      "Whole Year"
+    ],
+    "other misc. pulses": [
+      "Kharif",
+      "Rabi"
+    ],
+    "other oilseeds": [
+      "Kharif",
+      "Rabi",
+      "Whole Year"
+    ]
+  },
+  "years": [
+    1995,
+    2015
+  ],
+  "hyperparameters": {
+    "random_forest": {
+      "max_depth": 12,
+      "min_samples_leaf": 3,
+      "max_features": 1.0,
+      "n_estimators": 500
+    },
+    "xgboost": {
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "min_child_weight": 1,
+      "n_estimators": 295
+    },
+    "lstm": {
+      "layers": 1,
+      "epochs": 27
+    }
+  },
+  "versions": {
+    "python": "3.10.11",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.2.0",
+    "tensorflow": "2.21.0"
+  },
+  "seed": 42
+}
